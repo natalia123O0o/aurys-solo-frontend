@@ -1,24 +1,27 @@
-// src/components/Footer.jsx
-import "../styles/footer.css";
+import '../styles/footer.css';
 
 const Footer = () => {
   return (
-    <footer className="footer">
-      <div>
-        <strong>Aurys</strong>
-        <p>Tu compañero en salud mental.</p>
+    <footer className="footer" style={{ backgroundColor: '#4840c2' }}>
+      <div className="footer-content">
+        <div className="footer-section">
+          <h3>Aurys</h3>
+          <p>Tu compañero en salud mental, diseñado para apoyarte en el manejo de la depresión y ansiedad.</p>
+        </div>
+        
+        <div className="footer-section">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="/terminos">Términos y condiciones</a></li>
+            <li><a href="/privacidad">Política de privacidad</a></li>
+            <li><a href="/cookies">Cookies</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <strong>Legal</strong>
-        <ul>
-          <li>Términos y condiciones</li>
-          <li>Política de condiciones</li>
-          <li>Cookies</li>
-        </ul>
+      
+      <div className="footer-bottom">
+        <p>&copy; {new Date().getFullYear()} Aurys. Todos los derechos reservados.</p>
       </div>
-      <p className="copyright">
-        ©2025 Aurys. Todos los derechos reservados
-      </p>
     </footer>
   );
 };

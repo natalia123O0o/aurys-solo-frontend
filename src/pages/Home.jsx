@@ -1,6 +1,6 @@
 // src/pages/Home.jsx
 import EmergencyTable from "../components/EmergencyTable";
-import "../styles/home.css";
+// import "../styles/home.css";
 
 
 const Home = () => {

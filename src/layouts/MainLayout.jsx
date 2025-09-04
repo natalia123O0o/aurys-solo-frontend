@@ -1,20 +1,19 @@
-// src/layout/MainLayout.jsx
-import Sidebar from "../components/Sidebar";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import "../styles/layout.css";
+import Header from '../components/Header';
+import Sidebar from '../components/Sidebar';
+import Footer from '../components/Footer';
+import '../styles/layout.css';
 
 const MainLayout = ({ children }) => {
   return (
-    <div className="layout">
-      
-      <Sidebar />
-      <div className="main-content">
-        <Header />
-        <div className="page-content">{children}</div>
-        <Footer />
-        
+    <div className="main-layout">
+      <Header />
+      <div className="layout-body">
+        <Sidebar isOpen={true} />
+        <main className="main-content">
+          {children}
+        </main>
       </div>
+      <Footer />
     </div>
   );
 };

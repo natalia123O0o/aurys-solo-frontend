@@ -1,17 +1,41 @@
-import { FaHome, FaBook, FaHeartbeat, FaFlag, FaTrash } from "react-icons/fa";
-import "../styles/sidebar.css";
+import { Link, useLocation } from 'react-router-dom';
+import { 
+  FaHome, 
+  FaBook, 
+  FaFirstAid, 
+  FaFlag, 
+  FaTrash,
+  FaUser,
+  FaSignOutAlt
+} from 'react-icons/fa';
+import '../styles/sidebar.css';
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen }) => {
+  const location = useLocation();
+  
+  const menuItems = [
+    { path: '/', icon: <FaHome />, label: 'Inicio' },
+    { path: '/diario', icon: <FaBook />, label: 'Diario' },
+    { path: '/kit', icon: <FaFirstAid />, label: 'Kit de emergencia' },
+    { path: '/promesas', icon: <FaFlag />, label: 'Promesas' },
+    { path: '/papelera', icon: <FaTrash />, label: 'Papelera' },
+  ];
+
   return (
-    <aside className="sidebar">
-      <div className="logo">Aurys</div>
-      <nav>
+    <aside className={`sidebar ${isOpen ? 'open' : 'closed'}`}>
+      <nav className="sidebar-nav">
         <ul>
-          <li><FaHome /><span>Home</span></li>
-          <li><FaBook /><span>Diario</span></li>
-          <li><FaHeartbeat /><span>Afrontamiento</span></li>
-          <li><FaFlag /><span>Emergencia</span></li>
-          <li><FaTrash /><span>Problemas</span></li>
+          {menuItems.map((item) => (
+            <li key={item.path}>
+              <Link 
+                to={item.path} 
+                className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
+              >
+                <span className="nav-icon">{item.icon}</span>
+                {isOpen && <span className="nav-label">{item.label}</span>}
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
     </aside>

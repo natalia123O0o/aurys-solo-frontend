@@ -1,5 +1,5 @@
-// src/components/EmergencyTable.jsx
-import "../styles/table.css";
+// src/components/EmergencyTable.jsx    .
+// import "../styles/table.css";
 
 const EmergencyTable = () => {
   const data = [
